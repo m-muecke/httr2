@@ -52,8 +52,8 @@ resp |> resp_body_json() |> str()
 #>  $ total : int 1
 #>  $ data  :List of 1
 #>   ..$ :List of 3
-#>   .. ..$ title      : chr "Et velit aut amet sint."
-#>   .. ..$ description: chr "Similique et laudantium deleniti sed. Aut sint officiis ut minus fuga dicta. Temporibus magni eum labore esse t"| __truncated__
+#>   .. ..$ title      : chr "Ipsam sit vero ea cum sed."
+#>   .. ..$ description: chr "Quibusdam autem provident quibusdam unde corporis velit quis. Incidunt quas magni voluptatem voluptas. Labore s"| __truncated__
 #>   .. ..$ url        : chr "https://picsum.photos/380/480"
 ```
 
@@ -97,7 +97,7 @@ resp |> resp_headers()
 #> Connection: keep-alive
 #> X-Powered-By: PHP/8.3.8
 #> Cache-Control: no-cache, private
-#> Date: Sat, 14 Nov 2026 12:43:06 GMT
+#> Date: Mon, 23 Nov 2026 10:20:12 GMT
 #> X-RateLimit-Limit: 60
 #> X-RateLimit-Remaining: 56
 #> Access-Control-Allow-Origin: *
@@ -179,8 +179,8 @@ str(faker("images", width = 300))
 #>  $ total : int 1
 #>  $ data  :List of 1
 #>   ..$ :List of 3
-#>   .. ..$ title      : chr "Ea sint nam fugiat."
-#>   .. ..$ description: chr "Placeat dolorem cupiditate repellendus molestias et. Vel aut voluptates porro unde eaque velit qui sed. Enim ni"| __truncated__
+#>   .. ..$ title      : chr "Minus dolores sit nisi amet."
+#>   .. ..$ description: chr "Repudiandae suscipit facilis et. Asperiores ipsam ut et."
 #>   .. ..$ url        : chr "https://picsum.photos/300/480"
 ```
 
@@ -246,24 +246,24 @@ str(faker_person("male"))
 #>  $ data  :List of 1
 #>   ..$ :List of 10
 #>   .. ..$ id       : int 1
-#>   .. ..$ firstname: chr "Alexandre"
-#>   .. ..$ lastname : chr "Streich"
-#>   .. ..$ email    : chr "mario05@yahoo.com"
-#>   .. ..$ phone    : chr "+12282737252"
-#>   .. ..$ birthday : chr "1992-09-19"
+#>   .. ..$ firstname: chr "Henri"
+#>   .. ..$ lastname : chr "Zulauf"
+#>   .. ..$ email    : chr "alessandra.champlin@mosciski.com"
+#>   .. ..$ phone    : chr "+18475120485"
+#>   .. ..$ birthday : chr "1943-09-18"
 #>   .. ..$ gender   : chr "male"
 #>   .. ..$ address  :List of 10
 #>   .. .. ..$ id            : int 1
-#>   .. .. ..$ street        : chr "95950 Donato Forks Apt. 011"
-#>   .. .. ..$ streetName    : chr "Bechtelar Mountains"
-#>   .. .. ..$ buildingNumber: chr "83094"
-#>   .. .. ..$ city          : chr "Brenthaven"
-#>   .. .. ..$ zipcode       : chr "01435"
-#>   .. .. ..$ country       : chr "Hungary"
-#>   .. .. ..$ country_code  : chr "HU"
-#>   .. .. ..$ latitude      : num 63
-#>   .. .. ..$ longitude     : num 94.6
-#>   .. ..$ website  : chr "http://klocko.net"
+#>   .. .. ..$ street        : chr "56380 Einar Rapids Apt. 932"
+#>   .. .. ..$ streetName    : chr "Hill Loop"
+#>   .. .. ..$ buildingNumber: chr "4364"
+#>   .. .. ..$ city          : chr "Lake Francescoborough"
+#>   .. .. ..$ zipcode       : chr "09737-8855"
+#>   .. .. ..$ country       : chr "South Africa"
+#>   .. .. ..$ country_code  : chr "ZA"
+#>   .. .. ..$ latitude      : num -64.9
+#>   .. .. ..$ longitude     : num -77.2
+#>   .. ..$ website  : chr "http://hickle.org"
 #>   .. ..$ image    : chr "http://placeimg.com/640/480/people"
 ```
 
@@ -312,13 +312,13 @@ faker_person <- function(gender = NULL, birthday_start = NULL, birthday_end = NU
 }
 faker_person("male", quantity = 5)
 #> # A tibble: 5 × 4
-#>   firstname lastname email                       gender
-#>   <chr>     <chr>    <chr>                       <chr> 
-#> 1 Fabian    Renner   aletha.gottlieb@hotmail.com male  
-#> 2 Guillermo Fisher   rose.roberts@hotmail.com    male  
-#> 3 Dell      Schuster aditya12@hauck.com          male  
-#> 4 Gregg     Fadel    bednar.drake@herzog.com     male  
-#> 5 Darron    Mante    torp.raheem@gmail.com       male
+#>   firstname lastname  email                   gender
+#>   <chr>     <chr>     <chr>                   <chr> 
+#> 1 Keshawn   Casper    jullrich@shanahan.com   male  
+#> 2 Kris      Gleason   rlakin@hotmail.com      male  
+#> 3 Stefan    Emmerich  dora28@yahoo.com        male  
+#> 4 Michale   Kirlin    derek.towne@osinski.org male  
+#> 5 Tristin   Cummerata dean.price@jacobs.com   male
 ```
 
 The next steps would be to export and document this function; I’ll leave
@@ -361,7 +361,7 @@ steps to this process:
 
     key <- secret_make_key()
     key
-    #> [1] "k127uu6X2PNbIEeI3BwIdw"
+    #> [1] "mfC2-_vwW4ilRA0-jAy48w"
     ```
 
     (Note that
@@ -379,7 +379,7 @@ steps to this process:
 
     secret_scrambled <- secret_encrypt("secret I need to work with an API", key)
     secret_scrambled
-    #> [1] "cJ4RomhWSr4fJmEx-oyqDR9-Qtsym_e-blzp9CV2smc1xu9LlX-KABjo9M3gSI9uZg"
+    #> [1] "wxIlGJtF7QVoK_9U047BdpQl7oXAbR7eCIvYZmZYxAnxzsDHA6RNLyBTz1mPDaV5dg"
     ```
 
 3.  When needed, you descramble the secret using
@@ -418,7 +418,7 @@ usage.
 
 secret_scrambled <- secret_encrypt("secret I need to work with an API", "YOURPACKAGE_KEY")
 secret_scrambled
-#> [1] "uNiD4dCMeVxbX1np45Ffw_umemH7jLUM8f0MxprLkMNLrMRlg4o-K7z2-uUXbdIuEg"
+#> [1] "M28pI0e4iGgb7OFKcp-MLBVSGYQVtnwzhWgu0y7hLG7sHGUagpK2Ul8E2Zj3bPupog"
 secret_decrypt(secret_scrambled, "YOURPACKAGE_KEY")
 #> [1] "secret I need to work with an API"
 ```

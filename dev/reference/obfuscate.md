@@ -44,11 +44,11 @@ it can be unobfuscated when needed.
 
 ``` r
 obfuscate("good morning")
-#> obfuscated("PW1N_J-g0lhzmCRYaFM5jDRvO5HcDvA_v4B8Sg")
+#> obfuscated("HzXEzR4G9wdUYR_cPGhaCvqpcPq7GypRFIbjPA")
 
 # Every time you obfuscate you'll get a different value because it
 # includes 16 bytes of random data which protects against certain types of
 # brute force attack
 obfuscate("good morning")
-#> obfuscated("PnlepGATEUO3LdVBgtB9vUl5HqB6kpy23ZYrwQ")
+#> obfuscated("TKSLOZHZCHywHx3_iOlRRffyrhnxJOXfg5HHFQ")
 ```

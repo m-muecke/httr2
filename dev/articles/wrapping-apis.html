@@ -12,8 +12,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Source_Sans_Pro-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Source_Code_Pro-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Source_Sans_Pro-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Source_Code_Pro-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Wrapping APIs">
@@ -129,8 +129,8 @@ basics work:</p>
 <span><span class="co">#&gt;  $ total : int 1</span></span>
 <span><span class="co">#&gt;  $ data  :List of 1</span></span>
 <span><span class="co">#&gt;   ..$ :List of 3</span></span>
-<span><span class="co">#&gt;   .. ..$ title      : chr "Et velit aut amet sint."</span></span>
-<span><span class="co">#&gt;   .. ..$ description: chr "Similique et laudantium deleniti sed. Aut sint officiis ut minus fuga dicta. Temporibus magni eum labore esse t"| __truncated__</span></span>
+<span><span class="co">#&gt;   .. ..$ title      : chr "Ipsam sit vero ea cum sed."</span></span>
+<span><span class="co">#&gt;   .. ..$ description: chr "Quibusdam autem provident quibusdam unde corporis velit quis. Incidunt quas magni voluptatem voluptas. Labore s"| __truncated__</span></span>
 <span><span class="co">#&gt;   .. ..$ url        : chr "https://picsum.photos/380/480"</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="errors">Errors<a class="anchor" aria-label="anchor" href="#errors"></a>
@@ -163,7 +163,7 @@ info is returned in the headers, so let’s check:</p>
 <span><span class="co">#&gt; <span style="font-weight: bold;">Connection</span>: keep-alive</span></span>
 <span><span class="co">#&gt; <span style="font-weight: bold;">X-Powered-By</span>: PHP/8.3.8</span></span>
 <span><span class="co">#&gt; <span style="font-weight: bold;">Cache-Control</span>: no-cache, private</span></span>
-<span><span class="co">#&gt; <span style="font-weight: bold;">Date</span>: Sat, 14 Nov 2026 12:43:06 GMT</span></span>
+<span><span class="co">#&gt; <span style="font-weight: bold;">Date</span>: Mon, 23 Nov 2026 10:20:12 GMT</span></span>
 <span><span class="co">#&gt; <span style="font-weight: bold;">X-RateLimit-Limit</span>: 60</span></span>
 <span><span class="co">#&gt; <span style="font-weight: bold;">X-RateLimit-Remaining</span>: 56</span></span>
 <span><span class="co">#&gt; <span style="font-weight: bold;">Access-Control-Allow-Origin</span>: *</span></span></code></pre></div>
@@ -235,8 +235,8 @@ to the resource with query parameters. All parameters start with
 <span><span class="co">#&gt;  $ total : int 1</span></span>
 <span><span class="co">#&gt;  $ data  :List of 1</span></span>
 <span><span class="co">#&gt;   ..$ :List of 3</span></span>
-<span><span class="co">#&gt;   .. ..$ title      : chr "Ea sint nam fugiat."</span></span>
-<span><span class="co">#&gt;   .. ..$ description: chr "Placeat dolorem cupiditate repellendus molestias et. Vel aut voluptates porro unde eaque velit qui sed. Enim ni"| __truncated__</span></span>
+<span><span class="co">#&gt;   .. ..$ title      : chr "Minus dolores sit nisi amet."</span></span>
+<span><span class="co">#&gt;   .. ..$ description: chr "Repudiandae suscipit facilis et. Asperiores ipsam ut et."</span></span>
 <span><span class="co">#&gt;   .. ..$ url        : chr "https://picsum.photos/300/480"</span></span></code></pre></div>
 <p>I’ve made a few important choices here:</p>
 <ul>
@@ -298,24 +298,24 @@ wrapper would start something like this:</p>
 <span><span class="co">#&gt;  $ data  :List of 1</span></span>
 <span><span class="co">#&gt;   ..$ :List of 10</span></span>
 <span><span class="co">#&gt;   .. ..$ id       : int 1</span></span>
-<span><span class="co">#&gt;   .. ..$ firstname: chr "Alexandre"</span></span>
-<span><span class="co">#&gt;   .. ..$ lastname : chr "Streich"</span></span>
-<span><span class="co">#&gt;   .. ..$ email    : chr "mario05@yahoo.com"</span></span>
-<span><span class="co">#&gt;   .. ..$ phone    : chr "+12282737252"</span></span>
-<span><span class="co">#&gt;   .. ..$ birthday : chr "1992-09-19"</span></span>
+<span><span class="co">#&gt;   .. ..$ firstname: chr "Henri"</span></span>
+<span><span class="co">#&gt;   .. ..$ lastname : chr "Zulauf"</span></span>
+<span><span class="co">#&gt;   .. ..$ email    : chr "alessandra.champlin@mosciski.com"</span></span>
+<span><span class="co">#&gt;   .. ..$ phone    : chr "+18475120485"</span></span>
+<span><span class="co">#&gt;   .. ..$ birthday : chr "1943-09-18"</span></span>
 <span><span class="co">#&gt;   .. ..$ gender   : chr "male"</span></span>
 <span><span class="co">#&gt;   .. ..$ address  :List of 10</span></span>
 <span><span class="co">#&gt;   .. .. ..$ id            : int 1</span></span>
-<span><span class="co">#&gt;   .. .. ..$ street        : chr "95950 Donato Forks Apt. 011"</span></span>
-<span><span class="co">#&gt;   .. .. ..$ streetName    : chr "Bechtelar Mountains"</span></span>
-<span><span class="co">#&gt;   .. .. ..$ buildingNumber: chr "83094"</span></span>
-<span><span class="co">#&gt;   .. .. ..$ city          : chr "Brenthaven"</span></span>
-<span><span class="co">#&gt;   .. .. ..$ zipcode       : chr "01435"</span></span>
-<span><span class="co">#&gt;   .. .. ..$ country       : chr "Hungary"</span></span>
-<span><span class="co">#&gt;   .. .. ..$ country_code  : chr "HU"</span></span>
-<span><span class="co">#&gt;   .. .. ..$ latitude      : num 63</span></span>
-<span><span class="co">#&gt;   .. .. ..$ longitude     : num 94.6</span></span>
-<span><span class="co">#&gt;   .. ..$ website  : chr "http://klocko.net"</span></span>
+<span><span class="co">#&gt;   .. .. ..$ street        : chr "56380 Einar Rapids Apt. 932"</span></span>
+<span><span class="co">#&gt;   .. .. ..$ streetName    : chr "Hill Loop"</span></span>
+<span><span class="co">#&gt;   .. .. ..$ buildingNumber: chr "4364"</span></span>
+<span><span class="co">#&gt;   .. .. ..$ city          : chr "Lake Francescoborough"</span></span>
+<span><span class="co">#&gt;   .. .. ..$ zipcode       : chr "09737-8855"</span></span>
+<span><span class="co">#&gt;   .. .. ..$ country       : chr "South Africa"</span></span>
+<span><span class="co">#&gt;   .. .. ..$ country_code  : chr "ZA"</span></span>
+<span><span class="co">#&gt;   .. .. ..$ latitude      : num -64.9</span></span>
+<span><span class="co">#&gt;   .. .. ..$ longitude     : num -77.2</span></span>
+<span><span class="co">#&gt;   .. ..$ website  : chr "http://hickle.org"</span></span>
 <span><span class="co">#&gt;   .. ..$ image    : chr "http://placeimg.com/640/480/people"</span></span></code></pre></div>
 <p>We could make it more user friendly by checking the input types, and
 returning the result as a tibble. I did a quick and dirty conversion
@@ -360,13 +360,13 @@ using purrr; depending on your needs you could use base R code or
 <span><span class="op">}</span></span>
 <span><span class="fu">faker_person</span><span class="op">(</span><span class="st">"male"</span>, quantity <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 4</span></span></span>
-<span><span class="co">#&gt;   firstname lastname email                       gender</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Fabian    Renner   aletha.gottlieb@hotmail.com male  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Guillermo Fisher   rose.roberts@hotmail.com    male  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Dell      Schuster aditya12@hauck.com          male  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Gregg     Fadel    bednar.drake@herzog.com     male  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Darron    Mante    torp.raheem@gmail.com       male</span></span></code></pre></div>
+<span><span class="co">#&gt;   firstname lastname  email                   gender</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Keshawn   Casper    jullrich@shanahan.com   male  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Kris      Gleason   rlakin@hotmail.com      male  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Stefan    Emmerich  dora28@yahoo.com        male  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Michale   Kirlin    derek.towne@osinski.org male  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Tristin   Cummerata dean.price@jacobs.com   male</span></span></code></pre></div>
 <p>The next steps would be to export and document this function; I’ll
 leave that up to you.</p>
 </div>
@@ -403,7 +403,7 @@ secrets using symmetric cryptography:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">key</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/secrets.html">secret_make_key</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">key</span></span>
-<span><span class="co">#&gt; [1] "k127uu6X2PNbIEeI3BwIdw"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "mfC2-_vwW4ilRA0-jAy48w"</span></span></code></pre></div>
 <p>(Note that <code><a href="../reference/secrets.html">secret_make_key()</a></code> uses a cryptographically
 secure random number generator provided by OpenSSL; it is not affected
 by R’s RNG settings, and there’s no way to make it
@@ -416,7 +416,7 @@ package:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">secret_scrambled</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/secrets.html">secret_encrypt</a></span><span class="op">(</span><span class="st">"secret I need to work with an API"</span>, <span class="va">key</span><span class="op">)</span></span>
 <span><span class="va">secret_scrambled</span></span>
-<span><span class="co">#&gt; [1] "cJ4RomhWSr4fJmEx-oyqDR9-Qtsym_e-blzp9CV2smc1xu9LlX-KABjo9M3gSI9uZg"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "wxIlGJtF7QVoK_9U047BdpQl7oXAbR7eCIvYZmZYxAnxzsDHA6RNLyBTz1mPDaV5dg"</span></span></code></pre></div>
 </li>
 <li>
 <p>When needed, you descramble the secret using
@@ -449,7 +449,7 @@ natural usage.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">secret_scrambled</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/secrets.html">secret_encrypt</a></span><span class="op">(</span><span class="st">"secret I need to work with an API"</span>, <span class="st">"YOURPACKAGE_KEY"</span><span class="op">)</span></span>
 <span><span class="va">secret_scrambled</span></span>
-<span><span class="co">#&gt; [1] "uNiD4dCMeVxbX1np45Ffw_umemH7jLUM8f0MxprLkMNLrMRlg4o-K7z2-uUXbdIuEg"</span></span>
+<span><span class="co">#&gt; [1] "M28pI0e4iGgb7OFKcp-MLBVSGYQVtnwzhWgu0y7hLG7sHGUagpK2Ul8E2Zj3bPupog"</span></span>
 <span><span class="fu"><a href="../reference/secrets.html">secret_decrypt</a></span><span class="op">(</span><span class="va">secret_scrambled</span>, <span class="st">"YOURPACKAGE_KEY"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "secret I need to work with an API"</span></span></code></pre></div>
 <p>You’ll also need to make the key available in your GitHub Actions
@@ -703,7 +703,7 @@ helper that sets the environment variable:</p>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">set_api_key</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">key</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">key</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">key</span> <span class="op">&lt;-</span> <span class="fu">askpass</span><span class="fu">::</span><span class="fu"><a href="https://r-lib.r-universe.dev/askpass/reference/askpass.html" class="external-link">askpass</a></span><span class="op">(</span><span class="st">"Please enter your API key"</span><span class="op">)</span></span>
+<span>    <span class="va">key</span> <span class="op">&lt;-</span> <span class="fu">askpass</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/askpass/man/askpass.html" class="external-link">askpass</a></span><span class="op">(</span><span class="st">"Please enter your API key"</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv</a></span><span class="op">(</span><span class="st">"NYTIMES_KEY"</span> <span class="op">=</span> <span class="va">key</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>

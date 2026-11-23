@@ -12,8 +12,8 @@
 <link rel="manifest" href="site.webmanifest">
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Source_Sans_Pro-0.4.10/font.css" rel="stylesheet">
-<link href="deps/Source_Code_Pro-0.4.10/font.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Source_Sans_Pro-0.5.0/font.css" rel="stylesheet">
+<link href="deps/Source_Code_Pro-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Perform HTTP Requests and Process the Responses">
@@ -174,7 +174,7 @@
 <h2 id="major-differences-to-httr">Major differences to httr<a class="anchor" aria-label="anchor" href="#major-differences-to-httr"></a>
 </h2>
 <ul>
-<li><p>You can now create and modify a request without performing it. This means that there’s now a single function to perform the request and fetch the result: <code><a href="reference/req_perform.html">req_perform()</a></code>. <code><a href="reference/req_perform.html">req_perform()</a></code> replaces <code><a href="https://httr.r-lib.org/reference/GET.html" class="external-link">httr::GET()</a></code>, <code><a href="https://httr.r-lib.org/reference/POST.html" class="external-link">httr::POST()</a></code>, <code><a href="https://httr.r-lib.org/reference/DELETE.html" class="external-link">httr::DELETE()</a></code>, and more.</p></li>
+<li><p>You can now create and modify a request without performing it. This means that there’s now a single function to perform the request and fetch the result: <code><a href="reference/req_perform.html">req_perform()</a></code>. <code><a href="reference/req_perform.html">req_perform()</a></code> replaces <code>httr::GET()</code>, <code>httr::POST()</code>, <code>httr::DELETE()</code>, and more.</p></li>
 <li><p>HTTP errors are automatically converted into R errors. Use <code><a href="reference/req_error.html">req_error()</a></code> to override the defaults (which turn all 4xx and 5xx responses into errors) or to add additional details to the error message.</p></li>
 <li><p>You can automatically retry if the request fails or encounters a transient HTTP error (e.g. a 429 rate limit request). <code><a href="reference/req_retry.html">req_retry()</a></code> defines the maximum number of retries, which errors are transient, and how long to wait between tries.</p></li>
 <li><p>OAuth support has been totally overhauled to directly support many more flows and to make it much easier to both customise the built-in flows and to create your own.</p></li>

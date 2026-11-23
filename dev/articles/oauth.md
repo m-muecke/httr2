@@ -217,7 +217,7 @@ your client specification.
 ``` r
 
 obfuscate("secret")
-#> obfuscated("vs3niYU81Hk8_cvUs9s3D0Hxg2kF8A")
+#> obfuscated("F42Tae5YsLatcI-0cqjpf0nUwKF6ZA")
 ```
 
 Here’s what a complete client specification for GitHub looks like, using
@@ -371,7 +371,7 @@ req <- request("https://api.github.com/user")
 req |>
   req_perform()
 #> Error in `req_perform()`:
-#> ! HTTP 401 Unauthorized.
+#> ! HTTP 403 Forbidden.
 ```
 
 We can authenticate this request with

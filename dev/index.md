@@ -125,10 +125,7 @@ resp |> resp_body_html()
   fetch the result:
   [`req_perform()`](https://httr2.r-lib.org/dev/reference/req_perform.md).
   [`req_perform()`](https://httr2.r-lib.org/dev/reference/req_perform.md)
-  replaces [`httr::GET()`](https://httr.r-lib.org/reference/GET.html),
-  [`httr::POST()`](https://httr.r-lib.org/reference/POST.html),
-  [`httr::DELETE()`](https://httr.r-lib.org/reference/DELETE.html), and
-  more.
+  replaces `httr::GET()`, `httr::POST()`, `httr::DELETE()`, and more.
 
 - HTTP errors are automatically converted into R errors. Use
   [`req_error()`](https://httr2.r-lib.org/dev/reference/req_error.md) to

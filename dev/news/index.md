@@ -2,10 +2,30 @@
 
 ## httr2 (development version)
 
+- OAuth token cache keys now include the flow parameters that affect the
+  resulting token (e.g. `scope` and, for
+  [`req_oauth_token_exchange()`](https://httr2.r-lib.org/dev/reference/req_oauth_token_exchange.md),
+  the subject token and other exchange parameters), so a token cached
+  for one set of parameters is no longer reused for another
+  ([\#906](https://github.com/r-lib/httr2/issues/906)).
+- [`oauth_client_req_auth_body()`](https://httr2.r-lib.org/dev/reference/oauth_client_req_auth.md)
+  now leaves obfuscated client secrets obfuscated in the request object,
+  so the plaintext secret is no longer revealed by
+  [`httr2_translate()`](https://httr2.r-lib.org/dev/reference/httr2_translate.md),
+  [`req_get_body()`](https://httr2.r-lib.org/dev/reference/req_get_body_type.md),
+  [`str()`](https://rdrr.io/r/utils/str.html), or
+  [`last_request()`](https://httr2.r-lib.org/dev/reference/last_response.md);
+  it is only unobfuscated when the body is rendered at send time
+  ([\#908](https://github.com/r-lib/httr2/issues/908)).
 - The on-disk OAuth token cache (used by
   `req_oauth_*(cache_disk = TRUE)`) now creates its directories with
   mode `700` and token files with mode `600` so that cached tokens are
   not readable by other users on the same machine.
+- [`req_cache()`](https://httr2.r-lib.org/dev/reference/req_cache.md) no
+  longer saves the request (which might contain secrets like passwords)
+  alongside the cached response, and now creates the cache directory
+  with mode `700` and cached files with mode `600` so they are not
+  readable by other users on the same machine.
 - [`req_cache()`](https://httr2.r-lib.org/dev/reference/req_cache.md)
   now respects `Cache-Control: no-store` when it isn’t the first
   directive ([\#874](https://github.com/r-lib/httr2/issues/874)).
@@ -23,6 +43,10 @@
   and
   [`req_retry()`](https://httr2.r-lib.org/dev/reference/req_retry.md)
   now name the callback in arity errors.
+- [`req_perform_connection()`](https://httr2.r-lib.org/dev/reference/req_perform_connection.md)
+  now returns as soon as the response headers have been received, rather
+  than waiting for the first bytes of the body
+  ([\#918](https://github.com/r-lib/httr2/issues/918)).
 - [`req_perform_sequential()`](https://httr2.r-lib.org/dev/reference/req_perform_sequential.md)
   no longer ignores `mock` when `on_error = "stop"`.
 - [`req_url_query()`](https://httr2.r-lib.org/dev/reference/req_url.md)
@@ -32,6 +56,10 @@
   supplied with [`I()`](https://rdrr.io/r/base/AsIs.html), when
   modifying other parameters
   ([\#837](https://github.com/r-lib/httr2/issues/837)).
+- [`resp_body_multipart()`](https://httr2.r-lib.org/dev/reference/resp_body_raw.md)
+  parses a multipart response body (e.g. `multipart/byteranges`) into a
+  list of responses, one per part ([@LTLA](https://github.com/LTLA),
+  [\#903](https://github.com/r-lib/httr2/issues/903)).
 - [`req_url_query()`](https://httr2.r-lib.org/dev/reference/req_url.md)
   and friends no longer round numeric query parameters to 7 significant
   digits (now up to 15), and format each value of a multi-value
@@ -54,10 +82,20 @@
   no longer errors on a response with `Content-Type: Application/JSON`
   ([@dylanpulver](https://github.com/dylanpulver),
   [\#871](https://github.com/r-lib/httr2/issues/871)).
+- [`resp_check_content_type()`](https://httr2.r-lib.org/dev/reference/resp_check_content_type.md)
+  now accepts wildcard subtypes in `valid_types`, e.g. `"multipart/*"`
+  ([\#903](https://github.com/r-lib/httr2/issues/903)).
 - [`resp_check_status()`](https://httr2.r-lib.org/dev/reference/resp_status.md)
   once again includes `info` in the error message.
 - [`resp_raw()`](https://httr2.r-lib.org/dev/reference/resp_raw.md) no
   longer errors on responses without a body.
+- [`resp_stream_aws()`](https://httr2.r-lib.org/dev/reference/resp_stream_raw.md)
+  now errors on invalid event streams instead of hanging in an infinite
+  loop ([\#907](https://github.com/r-lib/httr2/issues/907)).
+- [`resp_stream_aws()`](https://httr2.r-lib.org/dev/reference/resp_stream_raw.md)
+  now verifies the prelude and message CRCs of each event, erroring on
+  corrupted messages
+  ([\#907](https://github.com/r-lib/httr2/issues/907)).
 - [`secret_decrypt_file()`](https://httr2.r-lib.org/dev/reference/secrets.md)
   now makes the decrypted file read-only, as intended.
 - [`str()`](https://rdrr.io/r/utils/str.html) methods for headers,
@@ -270,7 +308,7 @@ CRAN release: 2025-07-13
   ([\#721](https://github.com/r-lib/httr2/issues/721)).
 
 - URL construction is now powered by
-  [`curl::curl_modify_url()`](https://jeroen.r-universe.dev/curl/reference/curl_parse_url.html),
+  [`curl::curl_modify_url()`](https://rdrr.io/pkg/curl/man/curl_parse_url.html),
   and hence now (correctly) escapes the `path` component
   ([\#732](https://github.com/r-lib/httr2/issues/732)). This means that
   [`req_url_path()`](https://httr2.r-lib.org/dev/reference/req_url.md)
@@ -465,7 +503,7 @@ CRAN release: 2025-01-18
 
 - [`is_online()`](https://httr2.r-lib.org/dev/reference/is_online.md)
   wraps
-  [`curl::has_internet()`](https://jeroen.r-universe.dev/curl/reference/nslookup.html),
+  [`curl::has_internet()`](https://rdrr.io/pkg/curl/man/nslookup.html),
   making it easy to tell if you’re currently online
   ([\#512](https://github.com/r-lib/httr2/issues/512)).
 
@@ -548,7 +586,7 @@ CRAN release: 2025-01-18
   parses relative URLs with new `base_url` argument
   ([\#449](https://github.com/r-lib/httr2/issues/449)) and the uses
   faster and more correct
-  [`curl::curl_parse_url()`](https://jeroen.r-universe.dev/curl/reference/curl_parse_url.html)
+  [`curl::curl_parse_url()`](https://rdrr.io/pkg/curl/man/curl_parse_url.html)
   ([\#577](https://github.com/r-lib/httr2/issues/577)).
 
 ## httr2 1.0.7
@@ -660,7 +698,7 @@ CRAN release: 2024-08-22
 
 - [`jwt_encode_hmac()`](https://httr2.r-lib.org/dev/reference/jwt_claim.md)
   now calls correct underlying function
-  [`jose::jwt_encode_hmac()`](https://r-lib.r-universe.dev/jose/reference/jwt_encode.html)
+  [`jose::jwt_encode_hmac()`](https://rdrr.io/pkg/jose/man/jwt_encode.html)
   and has correct default size parameter value
   ([@denskh](https://github.com/denskh),
   [\#508](https://github.com/r-lib/httr2/issues/508)).
@@ -1160,8 +1198,7 @@ CRAN release: 2022-04-28
   ([\#93](https://github.com/r-lib/httr2/issues/93)).
 
 - [`req_perform()`](https://httr2.r-lib.org/dev/reference/req_perform.md)
-  now respects
-  [`httr::with_verbose()`](https://httr.r-lib.org/reference/with_config.html)
+  now respects `httr::with_verbose()`
   ([\#85](https://github.com/r-lib/httr2/issues/85)).
 
 - [`response()`](https://httr2.r-lib.org/dev/reference/response.md) now

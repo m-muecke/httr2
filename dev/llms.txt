@@ -125,10 +125,7 @@ resp |> resp_body_html()
   fetch the result:
   [`req_perform()`](https://httr2.r-lib.org/dev/reference/req_perform.md).
   [`req_perform()`](https://httr2.r-lib.org/dev/reference/req_perform.md)
-  replaces [`httr::GET()`](https://httr.r-lib.org/reference/GET.html),
-  [`httr::POST()`](https://httr.r-lib.org/reference/POST.html),
-  [`httr::DELETE()`](https://httr.r-lib.org/reference/DELETE.html), and
-  more.
+  replaces `httr::GET()`, `httr::POST()`, `httr::DELETE()`, and more.
 
 - HTTP errors are automatically converted into R errors. Use
   [`req_error()`](https://httr2.r-lib.org/dev/reference/req_error.md) to
@@ -311,6 +308,7 @@ server, but affect the overall process of
   [`resp_body_json()`](https://httr2.r-lib.org/dev/reference/resp_body_raw.md)
   [`resp_body_html()`](https://httr2.r-lib.org/dev/reference/resp_body_raw.md)
   [`resp_body_xml()`](https://httr2.r-lib.org/dev/reference/resp_body_raw.md)
+  [`resp_body_multipart()`](https://httr2.r-lib.org/dev/reference/resp_body_raw.md)
   : Extract body from response
 - [`resp_check_content_type()`](https://httr2.r-lib.org/dev/reference/resp_check_content_type.md)
   : Check the content type of a response
