@@ -7,7 +7,11 @@ doesn't use R, or for handing off to another tool.
 ## Usage
 
 ``` r
-httr2_translate(req, obfuscated = c("redact", "reveal"))
+httr2_translate(
+  req,
+  secrets = c("redact", "reveal"),
+  obfuscated = deprecated()
+)
 ```
 
 ## Arguments
@@ -17,12 +21,21 @@ httr2_translate(req, obfuscated = c("redact", "reveal"))
   A httr2 [request](https://httr2.r-lib.org/dev/reference/request.md)
   object.
 
+- secrets:
+
+  What to do with secrets (e.g.
+  [`obfuscated()`](https://httr2.r-lib.org/dev/reference/obfuscate.md)
+  values) that can be present in JSON, form, and multipart bodies?
+
+  - `"remove"` (the default) replaces them with `NULL`.
+
+  - `"redact"` replaces them with `<REDACTED>`.
+
+  - `"reveal"` reveals them.
+
 - obfuscated:
 
-  Form and JSON bodies can contain
-  [obfuscated](https://httr2.r-lib.org/dev/reference/obfuscate.md)
-  values. This argument controls what happens to them: should they be
-  removed, redacted, or revealed.
+  **\[deprecated\]** Use `secrets` instead.
 
 ## Value
 
@@ -41,7 +54,7 @@ request("https://httpbin.org/get") |>
   httr2_translate()
 #> curl https://httpbin.org/get \
 #>   --location \
-#>   --user-agent 'httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0'
+#>   --user-agent 'httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0'
 
 # POST with JSON body
 request("https://httpbin.org/post") |>
@@ -50,15 +63,15 @@ request("https://httpbin.org/post") |>
 #> curl https://httpbin.org/post \
 #>   --header 'Content-Type: application/json' \
 #>   --location \
-#>   --user-agent 'httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0' \
+#>   --user-agent 'httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0' \
 #>   --data '{"name":"value"}'
 
 # Secrets are redacted by default, but can be revealed
 request("https://example.com") |>
   req_headers_redacted(Authorization = "secret") |>
-  httr2_translate(obfuscated = "reveal")
+  httr2_translate(secrets = "reveal")
 #> curl https://example.com \
 #>   --header 'Authorization: secret' \
 #>   --location \
-#>   --user-agent 'httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0'
+#>   --user-agent 'httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0'
 ```

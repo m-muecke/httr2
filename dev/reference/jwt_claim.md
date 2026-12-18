@@ -106,6 +106,6 @@ str(claim)
 #>  $ exp: num 1.8e+09
 #>  $ nbf: num 1.8e+09
 #>  $ iat: num 1.8e+09
-#>  $ jti: chr "IyBrhIFtoU45aHJdrxPkzGM0A7EQKYfc1kgDevbIhWI"
+#>  $ jti: chr "I7OJfmNhv_wBZ14Xkr1Qo6fqsmguSw6DH6bnMB9XKEM"
 #>  - attr(*, "class")= chr [1:2] "jwt_claim" "list"
 ```

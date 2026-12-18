@@ -217,7 +217,7 @@ your client specification.
 ``` r
 
 obfuscate("secret")
-#> obfuscated("F42Tae5YsLatcI-0cqjpf0nUwKF6ZA")
+#> obfuscated("ZXozeZ4eqSj0zQDqP2IPeMOXjgosQg")
 ```
 
 Here’s what a complete client specification for GitHub looks like, using
@@ -236,6 +236,10 @@ client <- oauth_client(
 You can certainly uncover my client secret if you are an experienced R
 programmer and are willing to spend a bit of time experimenting, but I’m
 pretty sure it’d be easy for you to just create your own app on GitHub.
+
+To learn more about the other kinds of secrets httr2 supports and how to
+keep credentials out of your code, console output, and saved objects,
+see `vignette("secrets")`.
 
 ### Packaging
 
@@ -371,7 +375,7 @@ req <- request("https://api.github.com/user")
 req |>
   req_perform()
 #> Error in `req_perform()`:
-#> ! HTTP 403 Forbidden.
+#> ! HTTP 401 Unauthorized.
 ```
 
 We can authenticate this request with

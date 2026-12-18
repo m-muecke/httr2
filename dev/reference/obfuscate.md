@@ -4,6 +4,14 @@ Use `obfuscate("value")` to generate a call to `obfuscated()`, which
 will unobfuscate the value at the last possible moment. Obfuscated
 values only work in limited locations:
 
+- Header values in
+  [`req_headers()`](https://httr2.r-lib.org/dev/reference/req_headers.md)
+
+- The `password` argument to
+  [`req_auth_basic()`](https://httr2.r-lib.org/dev/reference/req_auth_basic.md)
+  and the `token` argument to
+  [`req_auth_bearer_token()`](https://httr2.r-lib.org/dev/reference/req_auth_bearer_token.md)
+
 - The `secret` argument to
   [`oauth_client()`](https://httr2.r-lib.org/dev/reference/oauth_client.md)
 
@@ -40,15 +48,20 @@ obfuscated(x)
 `obfuscated()` returns an S3 class marking the string as obfuscated so
 it can be unobfuscated when needed.
 
+## See also
+
+`vignette("secrets")` for other (generally better) ways to manage
+secrets.
+
 ## Examples
 
 ``` r
 obfuscate("good morning")
-#> obfuscated("HzXEzR4G9wdUYR_cPGhaCvqpcPq7GypRFIbjPA")
+#> obfuscated("vxd7owqPgifd5thtAgE5XgeqoQQDDdXmSQsdqg")
 
 # Every time you obfuscate you'll get a different value because it
 # includes 16 bytes of random data which protects against certain types of
 # brute force attack
 obfuscate("good morning")
-#> obfuscated("TKSLOZHZCHywHx3_iOlRRffyrhnxJOXfg5HHFQ")
+#> obfuscated("Vaw0BFcCjKPDHtPyNI6Ho9LMpk1FihYGhsmVVA")
 ```

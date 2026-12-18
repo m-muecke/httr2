@@ -59,32 +59,32 @@ fun <- function() {
 with_verbosity(fun())
 #> -> GET / HTTP/2
 #> -> Host: httr2.r-lib.org
-#> -> User-Agent: httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0
+#> -> User-Agent: httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0
 #> -> Accept: */*
 #> -> Accept-Encoding: deflate, gzip, br, zstd
 #> -> 
 #> <- HTTP/2 200 
 #> <- server: GitHub.com
 #> <- content-type: text/html; charset=utf-8
-#> <- last-modified: Tue, 17 Nov 2026 13:38:55 GMT
+#> <- last-modified: Mon, 07 Dec 2026 21:46:56 GMT
 #> <- access-control-allow-origin: *
-#> <- etag: W/"6afc58ef-4c24"
-#> <- expires: Mon, 23 Nov 2026 09:43:50 GMT
+#> <- etag: W/"6b172950-4c24"
+#> <- expires: Fri, 18 Dec 2026 07:03:01 GMT
 #> <- cache-control: max-age=600
 #> <- content-encoding: gzip
 #> <- x-proxy-cache: MISS
-#> <- x-github-request-id: 09D0:2493F6:11C6A4:19425B:6B04087E
-#> <- x-github-edge-region: westus2
+#> <- x-github-request-id: C830:10B8F9:D8BA6:F625F:6B24D84D
+#> <- x-github-edge-region: westus3
 #> <- accept-ranges: bytes
-#> <- date: Mon, 23 Nov 2026 10:20:04 GMT
+#> <- date: Fri, 18 Dec 2026 13:10:13 GMT
 #> <- via: 1.1 varnish
-#> <- age: 19
-#> <- x-served-by: cache-bfi-krnt7300081-BFI
+#> <- age: 18
+#> <- x-served-by: cache-bur-kbur8200070-BUR
 #> <- x-cache: HIT
 #> <- x-cache-hits: 5
-#> <- x-timer: S1795429204.190509,VS0,VE0
+#> <- x-timer: S1797599413.167615,VS0,VE0
 #> <- vary: Accept-Encoding
-#> <- x-fastly-request-id: 792590c98936ec1982ed39abf381bf812df7e3f5
+#> <- x-fastly-request-id: 02a94b7489730896532c7d26f0b1d2d50c96ab2a
 #> <- content-length: 4860
 #> <- 
 #> <httr2_response>

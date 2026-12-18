@@ -46,8 +46,8 @@ request(example_url()) |>
 #> accept: */*
 #> accept-encoding: deflate, gzip, br, zstd
 #> cookie: a=1;b=1
-#> host: 127.0.0.1:41573
-#> user-agent: httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0
+#> host: 127.0.0.1:42083
+#> user-agent: httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0
 #> 
 
 # Use `req_cookie_preserve()` to preserve server-side cookies across requests

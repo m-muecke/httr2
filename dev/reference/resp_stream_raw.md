@@ -18,7 +18,7 @@ waiting on the stream.
 ``` r
 resp_stream_raw(resp, kb = 32)
 
-resp_stream_lines(resp, lines = 1, max_size = Inf, warn = deprecated())
+resp_stream_lines(resp, lines = 1, max_size = Inf)
 
 resp_stream_sse(resp, max_size = Inf)
 
@@ -53,11 +53,6 @@ resp_stream_is_complete(resp)
   event boundary; if exceeded, an error is thrown. This limit is
   approximate: to spot a boundary httr2 may buffer a handful of bytes
   beyond `max_size` (e.g. the bytes of the delimiter itself).
-
-- warn:
-
-  **\[deprecated\]** `resp_stream_lines()` no longer warns when the
-  connection ends without a final EOL, so this argument is ignored.
 
 - ...:
 
@@ -100,21 +95,21 @@ close(con)
 # You can also see what's happening by setting verbosity
 con <- req |> req_perform_connection(verbosity = 2)
 #> -> GET /stream/5 HTTP/1.1
-#> -> Host: 127.0.0.1:41573
-#> -> User-Agent: httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0
+#> -> Host: 127.0.0.1:42083
+#> -> User-Agent: httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0
 #> -> Accept: */*
 #> -> Accept-Encoding: deflate, gzip, br, zstd
 #> -> 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 23 Nov 2026 10:20:01 GMT
+#> <- Date: Fri, 18 Dec 2026 13:10:10 GMT
 #> <- Content-Type: application/json
 #> <- Transfer-Encoding: chunked
 #> <- 
 while (!resp_stream_is_complete(con)) {
   lines <- con |> resp_stream_lines(2)
 }
-#> << {"url":"http://127.0.0.1:41573/stream/5","args":{},"headers":{"Host":"127.0.0.1:41573","User-Agent":"httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0","Accept":"*/*","Accept-Encoding":"deflate, gzip, br, zstd"},"origin":"127.0.0.1","id":0}<< {"url":"http://127.0.0.1:41573/stream/5","args":{},"headers":{"Host":"127.0.0.1:41573","User-Agent":"httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0","Accept":"*/*","Accept-Encoding":"deflate, gzip, br, zstd"},"origin":"127.0.0.1","id":1}
-#> << {"url":"http://127.0.0.1:41573/stream/5","args":{},"headers":{"Host":"127.0.0.1:41573","User-Agent":"httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0","Accept":"*/*","Accept-Encoding":"deflate, gzip, br, zstd"},"origin":"127.0.0.1","id":2}<< {"url":"http://127.0.0.1:41573/stream/5","args":{},"headers":{"Host":"127.0.0.1:41573","User-Agent":"httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0","Accept":"*/*","Accept-Encoding":"deflate, gzip, br, zstd"},"origin":"127.0.0.1","id":3}
-#> << {"url":"http://127.0.0.1:41573/stream/5","args":{},"headers":{"Host":"127.0.0.1:41573","User-Agent":"httr2/1.3.0.9000 r-curl/8.1.0 libcurl/8.18.0","Accept":"*/*","Accept-Encoding":"deflate, gzip, br, zstd"},"origin":"127.0.0.1","id":4}
+#> << {"url":"http://127.0.0.1:42083/stream/5","args":{},"headers":{"Host":"127.0.0.1:42083","User-Agent":"httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0","Accept":"*/*","Accept-Encoding":"deflate, gzip, br, zstd"},"origin":"127.0.0.1","id":0}<< {"url":"http://127.0.0.1:42083/stream/5","args":{},"headers":{"Host":"127.0.0.1:42083","User-Agent":"httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0","Accept":"*/*","Accept-Encoding":"deflate, gzip, br, zstd"},"origin":"127.0.0.1","id":1}
+#> << {"url":"http://127.0.0.1:42083/stream/5","args":{},"headers":{"Host":"127.0.0.1:42083","User-Agent":"httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0","Accept":"*/*","Accept-Encoding":"deflate, gzip, br, zstd"},"origin":"127.0.0.1","id":2}<< {"url":"http://127.0.0.1:42083/stream/5","args":{},"headers":{"Host":"127.0.0.1:42083","User-Agent":"httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0","Accept":"*/*","Accept-Encoding":"deflate, gzip, br, zstd"},"origin":"127.0.0.1","id":3}
+#> << {"url":"http://127.0.0.1:42083/stream/5","args":{},"headers":{"Host":"127.0.0.1:42083","User-Agent":"httr2/1.3.0.9000 r-curl/8.3.0 libcurl/8.18.0","Accept":"*/*","Accept-Encoding":"deflate, gzip, br, zstd"},"origin":"127.0.0.1","id":4}
 close(con)
 ```
